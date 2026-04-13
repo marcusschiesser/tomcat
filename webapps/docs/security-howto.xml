@@ -311,7 +311,10 @@
       reject valid URIs that contain patterns that are often used by malicious
       clients to mount attacks using techniques such as directory traversal.
       Note that this attribute is <code>false</code> by default as there is some
-      overlap betweeen suspicious URIs and legitimate usage.</p>
+      overlap betweeen suspicious URIs and legitimate usage. Note that reverse
+      proxies may normalize the request target before forwarding it to Tomcat,
+      in which case suspicious URI patterns removed by the proxy can not be
+      rejected by this setting.</p>
 
       <p>The <strong>requiredSecret</strong> attribute in AJP connectors
       configures shared secret between Tomcat and reverse proxy in front of

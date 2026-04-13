@@ -301,7 +301,10 @@
     <attribute name="rejectSuspiciousURIs" required="false">
       <p>Should this <strong>Connector</strong> reject a requests if the URI
       matches one of the suspicious URIs patterns identified by the Servlet 6.0
-      specification? The default value is <code>false</code>.</p>
+      specification? The default value is <code>false</code>. Note that reverse
+      proxies may normalize the request target before forwarding it to Tomcat,
+      in which case suspicious URI patterns removed by the proxy can not be
+      rejected by this setting.</p>
     </attribute>
 
     <attribute name="scheme" required="false">
